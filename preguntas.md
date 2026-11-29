@@ -44,7 +44,7 @@
     console.log(tipoReal(20));          // "[object Number]"
     ```
 
-3. cual es la diferencia en el siguiente codigo? function expression and delaration?
+3. cual es la diferencia en el siguiente codigo? function expression and declaration?
 
 ```javascript
 // function delaration
