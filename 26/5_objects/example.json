@@ -1,0 +1,6 @@
+{
+    "name": "Alice",
+    "age": 30,
+    "isStudent": true,
+    "list of courses": ["Mathematics", "Physics", "Computer Science"]
+}
