@@ -1,3 +1,5 @@
+"use strict";
+
 let logs_1 = [
     "INFO: Server started on port 3000",
     "DEBUG: user=admin token=abc123 connected",
@@ -20,7 +22,7 @@ let logs_3 = [
 
 function sanitizeLog(entry, disallowedCharacters) {
     let final_str = ""
-    for (let letter of entry) {    
+    for (letter of entry) {    
         final_str += disallowedCharacters.includes(letter) ? "#" : letter 
     }
     return final_str
