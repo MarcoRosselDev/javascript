@@ -3,36 +3,71 @@ const equipmentLedger = {
     "2": { type: "Laptop", status: "CheckedIn", borrower: { name: "", email: "" }, dueDate: "" },
     "3": { type: "Laptop", status: "CheckedOut", borrower: { name: "Jane Doe", email: "jane@acme.org" }, dueDate: "10/31/2025" },
     "4": { type: "iPad", status: "CheckedIn", borrower: { name: "", email: "" }, dueDate: "" }
-  };
-function listOverdueDevices(ledger, today) {
-    let clon = loadLedger(serializeLedger(ledger))
+};
 
-    let checked_out = []
-    let position = 0
-    //console.log(today, ledger);
-    for (const item in clon) {
-        if (!Object.hasOwn(clon, item)) continue;
+function normalizadorDeNumeros(fecha) {
+    let splitDate = fecha.split("/")
+    let arr = []
+    for (let i = 0; i < splitDate.length; i++) {
+        arr.push(Number(splitDate[i]))
+    }
+    let year = arr[2]
+    let month = arr[0]
+    let day = arr[1]
+    return [year, month, day]
+}
+
+function if_a_less_b(a, b) { // si el siguiente es menor return false 
+    let b_date = normalizadorDeNumeros(b)
+    let a_date = normalizadorDeNumeros(a)
+    console.log(a_date, b_date);
+    
+
+    if (a_date[0] === b_date[0]) {
+        if (a_date[1] === b_date[1]) {
+            if (a_date[2] === b_date[2]) {
+                return false
+            } else if (a_date[2] < b_date[2]) {
+                return true
+            }
+        } else if (a_date[1] < b_date[1]) {
+            return true
+        }
         
-        const {dueDate, status} = clon[item];
+    } else if (a_date[0] < b_date[0]){
+        return true
+    } else {
+        return true
+    }
+}
 
-        if (status === 'CheckedIn') {
+console.log(
+    if_a_less_b("10/31/2026", '12/04/2026')
+)
+// si a es menor entonces va abajo
+// si es mayor se vuelve a comparar a no ser de que sea el primero del array principal
+
+function listOverdueDevices(ledger, today) {
+    let clone = loadLedger(serializeLedger(ledger))
+
+    let main = []
+    for (const item in clone) {
+        if (!Object.hasOwn(clone, item)) continue;
+        
+        const {dueDate, status} = clone[item];
+        
+        if (status === 'CheckedIn' || !status) {
             continue
         }
-        let times = dueDate.split("/")
-        let today_arr = today.split("/")
-        for (let j = 0; j < times.length; j++) {
-            let comparation = 0
-            if (times[j]*1 ) {
-                
-            }
-        }
-        console.log(times);
-        
-        console.log(dueDate, status, today);
-
+        main.push(clone[item])
+        //console.log(clone[item], "we are in clone[item]");
+        // if (main.length === 0) {
+        //     main.push(clone[item])
+        // }
     }
-
-    return []
+    console.log(main);
+    
+    return main
 }
 
 listOverdueDevices(equipmentLedger, '3/12/26')
