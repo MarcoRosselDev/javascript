@@ -37,14 +37,35 @@ function compactFragments(arr) {
         if (!arr[i]) continue
         newArray.push(arr[i])
     }
+    if (arr.length === newArray.length) {
+        return '[COMPACTED] any '
+    }
     return newArray
 }
 
 const compactedShuffledFragments  = compactFragments(shuffledFragments)
-console.log(compactedShuffledFragments.length);
+// console.log(compactedShuffledFragments.length);
 
 function sortFragments(arr) {
     return arr.sort((a, b) => a.id - b.id)
 }
 
 const sortedFragments = sortFragments(compactedShuffledFragments)
+// console.log(sortedFragments);
+
+
+function dedupeFragments(arr) {
+    let cleaned_array = []
+    for (let i = 0; i < arr.length; i++) {
+        // let include = cleaned_array.some(user => user.id === arr[id].id)
+        let id = cleaned_array[i].id
+        let include = cleaned_array.filter(user => user.id == arr[id].id)
+        // console.log(include);
+        if (include) continue
+        cleaned_array.push(arr[i])
+    }
+    return cleaned_array
+}
+
+const xg = dedupeFragments(sortedFragments)
+console.log(xg);
