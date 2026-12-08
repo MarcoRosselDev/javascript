@@ -56,16 +56,58 @@ const sortedFragments = sortFragments(compactedShuffledFragments)
 
 function dedupeFragments(arr) {
     let cleaned_array = []
+    
     for (let i = 0; i < arr.length; i++) {
-        // let include = cleaned_array.some(user => user.id === arr[id].id)
-        let id = cleaned_array[i].id
-        let include = cleaned_array.filter(user => user.id == arr[id].id)
+        let include = cleaned_array.some(user => user.id === arr[i].id)
+        // let id = cleaned_array
+        // console.log(include);
+
+        // let include = true
+        // let include = cleaned_array.filter(user => user.id == arr[i].id)
         // console.log(include);
         if (include) continue
+        
         cleaned_array.push(arr[i])
     }
     return cleaned_array
 }
 
-const xg = dedupeFragments(sortedFragments)
-console.log(xg);
+const dedupedFragments = dedupeFragments(sortedFragments)
+// console.log(dedupedFragments);
+
+function fillMissingFragments(sortedArray) {
+    const lastIndex = sortedArray[sortedArray.length - 1].id
+    let arrayFilled = []
+    // console.log(sortedArray);
+    
+    for (let i = 0; i <= lastIndex; i++) {
+        let hasIndex = sortedArray.some(user => user.id == i)
+        if (hasIndex) {
+            arrayFilled.push(sortedArray[i])
+        } else {
+            arrayFilled.push({
+                id: i,
+                text: "[...]"
+            })
+        }
+    }
+    /* let count = 1
+    while (count <= lastIndex) {
+        let checkIndex = sortedArray.some(user => user.id === count)
+        console.log(checkIndex, count);
+        
+        if (!checkIndex) {
+            arrayFilled.push({
+                id: count,
+                text: "[...]"
+            })
+        } else {
+            arrayFilled.push(sortedArray[count])
+        }
+        count++
+    } */
+    // console.log(lastIndex);
+    return arrayFilled
+}
+// fillMissingFragments(dedupedFragments)
+console.log(fillMissingFragments(dedupedFragments));
