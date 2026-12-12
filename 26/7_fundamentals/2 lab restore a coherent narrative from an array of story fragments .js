@@ -46,35 +46,7 @@ function compactFragments(arr) {
     return newArray
 }
 
-// console.log(compactFragments([{ id: 1, text: "Hello" }, { id: 2, text: "World" }]));
-
 const compactedShuffledFragments  = compactFragments(shuffledFragments)
-// console.log(compactedShuffledFragments);
-// console.log(compactedShuffledFragments.length);
-
-
-// console.log(compactedShuffledFragments);
-// console.log(compactedShuffledFragments.length);
-
-// we can not use the method sort
-/* function sortFragments(arr) {
-    
-    let sortedArray = []
-    for (let i = 0; i < arr.length; i++) {
-        if (i===0) {
-            sortedArray.push(arr[i])
-        }
-        let ckeck = arr[i] > arr[i - 1]
-        if (ckeck) {
-            sortedArray.push(arr[i])
-        }
-        // let findIndex = arr.findIndex(item => item.id == i)
-        // if (findIndex == -1) continue
-        // sortedArray.push(arr[findIndex])
-    }
-    return sortedArray
-    // return arr.sort((a, b) => a.id - b.id)
-} */
 
 function sortFragments(arr) {
     const result = arr.slice();
@@ -88,29 +60,17 @@ function sortFragments(arr) {
             [result[i], result[minIdx]] = [result[minIdx], result[i]];
         }
     }
-
     return result;
 }
-// console.log(sortFragments([{ id: 30, text: "c" }, { id: 10, text: "a" }, { id: 10, text: "dup" }, { id: 20, text: "b" }]));
-/* 
-should return [{ id: 10, text: "a" }, { id: 10, text: "dup" }, { id: 20, text: "b" }, { id: 30, text: "c" }]
-*/
-const sortedFragments = sortFragments(compactedShuffledFragments)
-// console.log(sortedFragments);
 
+const sortedFragments = sortFragments(compactedShuffledFragments)
 
 function dedupeFragments(arr) {
-    // console.log(arr.length); // este log daba error por el test que valida el codigo
     let cleaned_array = []
     
     for (let i = 0; i < arr.length; i++) {
         let include = cleaned_array.some(user => user.id === arr[i].id)
-        // let id = cleaned_array
-        // console.log(include);
 
-        // let include = true
-        // let include = cleaned_array.filter(user => user.id == arr[i].id)
-        // console.log(include);
         if (include) {
             console.log(`[DEDUPED] the item with the id ${i} is duplicated`);
             continue
@@ -121,15 +81,10 @@ function dedupeFragments(arr) {
 }
 
 const dedupedFragments = dedupeFragments(sortedFragments)
-// console.log(dedupedFragments);
-console.log(dedupeFragments([{ id: 1, text: "a" }, { id: 1, text: "dup" }, { id: 2, text: "b" }, { id: 2, text: "dup" }, { id: 3, text: "c" }]));
-
 
 function fillMissingFragments(sortedArray) {
     const lastIndex = sortedArray[sortedArray.length - 1].id
-    let arrayFilled = []
-    // console.log(sortedArray);
-    
+    let arrayFilled = []    
     for (let i = 1; i <= lastIndex; i++) {
         let hasIndex = sortedArray.some(user => user.id == i)
         
@@ -147,16 +102,13 @@ function fillMissingFragments(sortedArray) {
     }
     return arrayFilled
 }
-// fillMissingFragments(dedupedFragments)
 
 const filledFragments = fillMissingFragments(dedupedFragments)
 
 function assembleStory(sortedArray) {
     let str = ''
     for (let i = 0; i < sortedArray.length; i++) {
-        if (i == sortedArray.length - 1) {
-            // console.log('this is the last one', i);
-            
+        if (i == sortedArray.length - 1) {            
             str+= sortedArray[i].text
             continue
         }
@@ -166,4 +118,3 @@ function assembleStory(sortedArray) {
 }
 
 console.log(assembleStory(filledFragments));
-// console.log(assembleStory([{ id: 1, text: "Hello" }, { id: 2, text: "World" }]));
