@@ -13,7 +13,7 @@ function steamrollArray(arr) {
             } else {
                 flat.push(element)
             }        
-        }); 
+        });
     }
 
     arr.forEach((item, index, array) => {
