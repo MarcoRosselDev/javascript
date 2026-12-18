@@ -20,8 +20,14 @@ let storyObj = {
     }
 }
 
-function displayStory() {
-    console.log('You clicked the button');
+function displayStory(genre) {
+    let check = storyObj.hasOwnProperty(genre)
+    if (check) {
+        resultParagraph.innerText = storyObj[genre].story
+        storyContainer.style.borderColor = storyObj[genre].borderColor
+    }
 }
 
-scaryStoryBtn.addEventListener('click', displayStory)
+scaryStoryBtn.addEventListener('click', () => displayStory('scary'));
+funnyStoryBtn.addEventListener('click', () => displayStory('funny'));
+adventureStoryBtn.addEventListener('click', () => displayStory('adventure'));
