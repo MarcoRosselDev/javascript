@@ -102,15 +102,13 @@ let playerSelect = document.getElementById('players')
 playerSelect.addEventListener('change', () => handleSelect(playerSelect.value))
 
 function filterPlayer(position) {
-    // let inner = ''
-    let filter = playersArr.filter(item => item.position === position)
-    playersDiv.innerHTML= filter.map(player => {
-        inner+=`<div class="player-card">
-            <h2>${player.isCaptain? '(Captain)': ''} ${player.name}</h2>
+    const filtered = playersArr.filter(item => item.position === position);
+    playersDiv.innerHTML = filtered.map(player => `
+        <div class="player-card">
+            <h2>${player.isCaptain ? '(Captain) ' : ''}${player.name}</h2>
             <p>Position: ${player.position}</p>
         </div>
-        `
-    }).join('')
+    `).join('');
 }
 
 function handleSelect(value) {
