@@ -38,13 +38,15 @@ const paraMessage = document.getElementById('message')
 
 const btns = themeDropdwon.childNodes;
 
-function handleBtn(btnName, key) {
+function handleBtn(btnName, el) {
     body.setAttribute('class', btnName)
+    let name = el.innerText.toLowerCase()
+    let key = themes.findIndex(item => item.name === name)
     paraMessage.innerText = themes[key].message
 }
 
-btns.forEach((element, key) => {
-    element.addEventListener('click', () => handleBtn(element.id, key))
+btns.forEach(element => {
+    element.addEventListener('click', () => handleBtn(element.id, element))
 });
 
 
